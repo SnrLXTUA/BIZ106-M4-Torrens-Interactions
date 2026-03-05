@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>What kind of teammate will you be?</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { margin: 0; padding: 0; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+  <script type="text/babel">
+
+    const TORRENS_TEAL = "#00B2A9";
+    const TORRENS_NAVY = "#1C2B4B";
+    const TORRENS_LIGHT = "#F0FAFA";
+    const TORRENS_ACCENT = "#FF6B35";
+
+    const questions = [
+      {
+        id: "style",
+        question: "When you join a new group, you usually…",
+        options: [
+          { value: "connector", label: "Introduce people to each other" },
+          { value: "energiser", label: "Bring the fun and keep things light" },
+          { value: "supporter", label: "Check in and make sure everyone's okay" },
+          { value: "thinker", label: "Listen carefully before jumping in" },
+        ],
+      },
+      {
+        id: "strength",
+        question: "Your friends would say your superpower is…",
+        options: [
+          { value: "ideas", label: "Coming up with creative ideas" },
+          { value: "organising", label: "Keeping things on track" },
+          { value: "listening", label: "Really listening to people" },
+          { value: "humour", label: "Making people laugh and feel at ease" },
+        ],
+      },
+      {
+        id: "preference",
+        question: "In a virtual team setting, you'd feel most comfortable…",
+        options: [
+          { value: "chat", label: "Posting in a team chat channel" },
+          { value: "video", label: "Jumping on a casual video call" },
+          { value: "async", label: "Sharing ideas in a shared doc or thread" },
+          { value: "games", label: "Participating in a fun team game or activity" },
+        ],
+      },
+    ];
+
+    const reflections = {
+      connector: {
+        ideas: {
+          chat: "You're a natural bridge-builder with a creative spark. In your placement, consider starting a team channel thread with a weekly question or prompt — it's low-pressure, inclusive, and plays right into your strengths.",
+          video: "You bring people together and bring fresh thinking. A quick virtual coffee catch-up where you introduce team members to each other's work could become something people look forward to.",
+          async: "You're the kind of person who makes a shared document feel like a conversation. Try leaving thoughtful comments or questions in team docs — you'll connect people without anyone needing to be online at the same time.",
+          games: "Connector + creative + games? You're the unofficial culture captain. Suggest a light team activity — even something as simple as a weekly GIF challenge — and watch the team warm up.",
+        },
+        organising: {
+          chat: "You're behind-the-scenes team glue. A simple weekly check-in message in the team chat — 'How's everyone's week going?' — might seem small but signals to others that connection matters.",
+          video: "You're both a people-person and someone who keeps things moving. You'd thrive setting up a short, optional Friday wrap-up call where the team shares one win from the week.",
+          async: "Your organising instincts are a gift in virtual teams. Consider creating a simple shared space (even a doc) where team members can post updates — you'll naturally become the person who holds everything together.",
+          games: "You'd be brilliant at organising a low-key virtual trivia session or team challenge. You'll make it happen smoothly and make everyone feel included.",
+        },
+        listening: {
+          chat: "You connect people by noticing them. A simple 'How are you doing?' in a team channel — genuine, not performative — goes a long way in virtual environments where people can feel invisible.",
+          video: "You'll be the person on the call who remembers what someone said last week and follows up. That's rare and valuable. Your placement team will feel it.",
+          async: "You read the room even in text. Thoughtful replies in team threads, acknowledging what others have shared before adding your own thoughts, will make you stand out as someone worth talking to.",
+          games: "You'll be the one who makes sure quieter team members are included in activities. That instinct to bring people in is exactly what virtual teams need.",
+        },
+        humour: {
+          chat: "A well-timed meme or a funny observation in the team chat? That's you. You ease tension and make the virtual space feel human. Just be yourself — it's genuinely useful.",
+          video: "You're the person who makes a slightly awkward video call suddenly fun. Your placement team will appreciate your ability to break the ice and keep things warm.",
+          async: "Even in async spaces, your personality comes through. A funny GIF in a shared doc or a playful thread reply signals to the team that there's a real person behind the username.",
+          games: "You're absolutely in your element here. Lead a virtual trivia round, a 'worst Zoom background' contest, or a team playlist — you'll make it memorable.",
+        },
+      },
+      energiser: {
+        ideas: {
+          chat: "You're the person who makes the team chat feel alive. Bring that energy to your placement with a fun weekly prompt — 'Share something that made you smile this week' — and watch people open up.",
+          video: "High energy, creative, loves a video call — you're the one who makes remote feel less remote. Suggest a casual virtual catch-up and come with a random question or two ready to go.",
+          async: "Your creativity shines even in text. Async spaces can feel flat — you're the one who adds colour with an unexpected idea, a creative suggestion, or just a really good reply.",
+          games: "This is your natural habitat. Organise a quick virtual game session, lead the team trivia, or kick off a friendly challenge. You'll make it easy for everyone to join in.",
+        },
+        organising: {
+          chat: "You bring energy and structure — a combination that's genuinely rare. In a team chat, you could be the one who kicks off conversations and keeps them on track.",
+          video: "You'd run a virtual team catch-up that's actually fun and finishes on time. That's more valuable than it sounds.",
+          async: "Your organised mind means virtual spaces don't overwhelm you. You'll naturally create clarity in shared docs or threads while keeping the tone warm.",
+          games: "You'd plan and run the best virtual team activity — structured enough to work, energetic enough to be fun. Pitch the idea in your next placement team meeting.",
+        },
+        listening: {
+          chat: "You bring energy but you also know when to dial it back. In team chats, that balance — showing up enthusiastically but reading when others need space — is a real strength.",
+          video: "You're the kind of person who makes video calls feel worth attending. And because you listen too, people leave feeling heard rather than just entertained.",
+          async: "Async team spaces need people who respond thoughtfully. Your ability to bring warmth even in text will make team threads feel less like admin and more like connection.",
+          games: "You'll make sure games are fun for everyone — including the quieter team members. Your energy invites participation without pressure.",
+        },
+        humour: {
+          chat: "The team chat is your stage. Keep it warm, keep it inclusive, and you'll become the person everyone's glad is in the group.",
+          video: "Virtual calls can feel sterile. You make them feel human. That's a genuine contribution to team culture, not just a nice-to-have.",
+          async: "Even in a shared doc, your personality comes through. A well-placed comment or a funny observation reminds the team there are real people in this collaboration.",
+          games: "You were made for virtual team games. Lead one in your placement and set the tone for a team that actually enjoys working together.",
+        },
+      },
+      supporter: {
+        ideas: {
+          chat: "You notice when people go quiet, and in virtual teams, that matters enormously. A direct message checking in on a teammate who hasn't posted in a while is a small act with a big impact.",
+          video: "You'd be the person on a call who asks a quieter team member what they think — and means it. That kind of inclusion is often what makes remote teams actually work.",
+          async: "Your supportive instincts translate beautifully to async spaces. A thoughtful reply to someone's idea, acknowledging the effort behind it, costs you nothing and means a lot.",
+          games: "You'll make sure no one feels left out in team activities. That instinct to include is exactly what virtual team culture needs to thrive.",
+        },
+        organising: {
+          chat: "You're steady, dependable, and caring — a rare combination. You'll be the person the team chat relies on to keep things civil, warm, and moving forward.",
+          video: "You'd make a great unofficial host for virtual team catch-ups — someone who prepares, checks in beforehand, and makes sure everyone has a chance to speak.",
+          async: "In shared docs and threads, you'll be the one who follows up on open questions and closes loops. Teams notice when someone does that, even if they don't always say so.",
+          games: "You'd organise a team activity that everyone actually feels comfortable joining — inclusive, low-pressure, and genuinely fun.",
+        },
+        listening: {
+          chat: "You're gold in virtual teams. Remote work makes it easy to feel unseen — your instinct to check in and listen is exactly what builds psychological safety.",
+          video: "You're the reason people feel comfortable being honest on video calls. That's not a small thing.",
+          async: "A thoughtful reply in an async thread — one that actually engages with what someone said — is a form of listening. You do this naturally.",
+          games: "You'll make sure team activities feel safe and fun for everyone. Your presence in a virtual team is quietly transformative.",
+        },
+        humour: {
+          chat: "Warm, funny, and genuinely caring — you make the team chat feel like a place people actually want to be. That's a contribution to culture, not just communication.",
+          video: "You bring laughter and heart to video calls. People leave feeling better for having talked to you.",
+          async: "Even in text, people can feel your warmth. A kind reply or a perfectly placed emoji from you will make someone's day.",
+          games: "You're the reason team games feel inclusive rather than exclusive. Keep that instinct — it matters.",
+        },
+      },
+      thinker: {
+        ideas: {
+          chat: "You might not post first, but when you do, it's worth reading. In team chats, your considered contributions often shift the direction of a conversation in a good way.",
+          video: "Virtual calls can feel noisy — but your calm, considered presence is exactly what grounds them. You'll contribute meaningfully when the moment is right.",
+          async: "Async spaces were made for you. A well-thought-out comment in a team thread or doc is your natural medium — and it gives others time to think before responding.",
+          games: "You might surprise your team by quietly winning the trivia round. Your depth of knowledge and careful attention are real assets.",
+        },
+        organising: {
+          chat: "You think before you type, and that makes your messages clear and useful. In a team chat, that's rarer than people think.",
+          video: "You come to calls prepared. That quiet diligence — knowing the agenda, having something to contribute — is noticed and valued.",
+          async: "You're in your element in async spaces. Structured, clear, and thorough — you're the person whose shared docs other people wish they'd written.",
+          games: "You'd approach a team activity with more strategy than people expect — and probably do better for it.",
+        },
+        listening: {
+          chat: "You read the room before you post. In virtual team culture, that kind of intentionality is a superpower.",
+          video: "You're the person on a call who hears what isn't being said. That kind of attentiveness builds trust in a team.",
+          async: "Deep listener, careful writer — your async contributions will be some of the most useful in any shared space.",
+          games: "You'll observe before you play — and then show up with exactly the right move. Teams value people who pay attention.",
+        },
+        humour: {
+          chat: "Your humour is probably dry and unexpected — which makes it land harder than the obvious joke. In team chats, that's delightful.",
+          video: "You'll have the whole call laughing at something you said almost under your breath. Cherish that.",
+          async: "A well-timed, unexpected comment in a team thread from the quiet one? Everyone will screenshot it.",
+          games: "You'll approach the game thoughtfully, make an unexpected move, and probably win. And then be gracious about it.",
+        },
+      },
+    };
+
+    const activitySuggestions = {
+      connector: "💡 Try this in your placement: Introduce two teammates who don't usually work together. In a virtual team, you might be the only one who notices the connection.",
+      energiser: "💡 Try this in your placement: Kick off a 'team wins' thread at the end of the week. You'll set the tone — and people will follow your lead.",
+      supporter: "💡 Try this in your placement: Send one genuine check-in message to a teammate each week. It doesn't need to be about work.",
+      thinker: "💡 Try this in your placement: Share one well-considered insight in the team chat each week. Quality over quantity — and yours will have quality.",
+    };
+
+    function App() {
+      const [answers, setAnswers] = React.useState({});
+      const [submitted, setSubmitted] = React.useState(false);
+      const [currentQ, setCurrentQ] = React.useState(0);
+
+      const handleSelect = (questionId, value) => {
+        const updated = { ...answers, [questionId]: value };
+        setAnswers(updated);
+        if (currentQ < questions.length - 1) {
+          setTimeout(() => setCurrentQ(currentQ + 1), 300);
+        }
+      };
+
+      const allAnswered = questions.every((q) => answers[q.id]);
+
+      const getReflection = () => {
+        const { style, strength, preference } = answers;
+        try {
+          return reflections[style][strength][preference];
+        } catch {
+          return "You bring a unique combination of strengths to virtual teamwork. Trust your instincts — showing up consistently and with genuine care is what builds culture.";
+        }
+      };
+
+      const reset = () => {
+        setAnswers({});
+        setSubmitted(false);
+        setCurrentQ(0);
+      };
+
+      const progress = Object.keys(answers).length / questions.length;
+
+      return (
+        <div style={{
+          fontFamily: "'Georgia', 'Times New Roman', serif",
+          minHeight: "100vh",
+          background: `linear-gradient(135deg, ${TORRENS_NAVY} 0%, #2a3f6f 50%, #1a3a5c 100%)`,
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: "2rem",
+        }}>
+          <div style={{ width: "100%", maxWidth: "680px" }}>
+
+            {/* Header */}
+            <div style={{ textAlign: "center", marginBottom: "2rem" }}>
+              <div style={{
+                display: "inline-block",
+                background: TORRENS_TEAL,
+                color: "white",
+                fontSize: "0.7rem",
+                fontFamily: "'Trebuchet MS', sans-serif",
+                letterSpacing: "0.15em",
+                textTransform: "uppercase",
+                padding: "0.4rem 1rem",
+                borderRadius: "2rem",
+                marginBottom: "1rem",
+              }}>
+                Virtual Team Culture
+              </div>
+              <h1 style={{
+                color: "white",
+                fontSize: "clamp(1.6rem, 4vw, 2.2rem)",
+                fontWeight: "normal",
+                margin: "0 0 0.5rem",
+                lineHeight: 1.3,
+              }}>
+                What kind of teammate<br />will you be?
+              </h1>
+              <p style={{
+                color: "rgba(255,255,255,0.65)",
+                fontSize: "0.95rem",
+                fontFamily: "'Trebuchet MS', sans-serif",
+                margin: 0,
+              }}>
+                3 quick questions · personalised reflection
+              </p>
+            </div>
+
+            {!submitted ? (
+              <div style={{
+                background: "white",
+                borderRadius: "1.5rem",
+                padding: "2.5rem",
+                boxShadow: "0 24px 60px rgba(0,0,0,0.3)",
+              }}>
+                {/* Progress bar */}
+                <div style={{
+                  height: "4px",
+                  background: "#e8f4f4",
+                  borderRadius: "2px",
+                  marginBottom: "2rem",
+                  overflow: "hidden",
+                }}>
+                  <div style={{
+                    height: "100%",
+                    width: `${progress * 100}%`,
+                    background: TORRENS_TEAL,
+                    borderRadius: "2px",
+                    transition: "width 0.4s ease",
+                  }} />
+                </div>
+
+                {/* Questions */}
+                {questions.map((q, idx) => (
+                  <div key={q.id} style={{
+                    display: idx === currentQ || answers[q.id] ? "block" : "none",
+                    marginBottom: idx < questions.length - 1 ? "2rem" : "0",
+                    opacity: answers[q.id] && idx !== currentQ ? 0.45 : 1,
+                    transition: "opacity 0.3s ease",
+                  }}>
+                    <p style={{
+                      fontSize: "1rem",
+                      color: TORRENS_NAVY,
+                      fontWeight: "bold",
+                      marginBottom: "1rem",
+                      lineHeight: 1.4,
+                    }}>
+                      <span style={{ color: TORRENS_TEAL, marginRight: "0.4rem", fontFamily: "sans-serif" }}>{idx + 1}.</span>
+                      {q.question}
+                    </p>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
+                      {q.options.map((opt) => {
+                        const selected = answers[q.id] === opt.value;
+                        return (
+                          <button
+                            key={opt.value}
+                            onClick={() => handleSelect(q.id, opt.value)}
+                            style={{
+                              background: selected ? TORRENS_TEAL : TORRENS_LIGHT,
+                              color: selected ? "white" : TORRENS_NAVY,
+                              border: `2px solid ${selected ? TORRENS_TEAL : "transparent"}`,
+                              borderRadius: "0.75rem",
+                              padding: "0.75rem 1.1rem",
+                              textAlign: "left",
+                              cursor: "pointer",
+                              fontFamily: "'Trebuchet MS', sans-serif",
+                              fontSize: "0.9rem",
+                              transition: "all 0.2s ease",
+                              fontWeight: selected ? "600" : "normal",
+                            }}
+                          >
+                            {opt.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+
+                {allAnswered && (
+                  <button
+                    onClick={() => setSubmitted(true)}
+                    style={{
+                      marginTop: "2rem",
+                      width: "100%",
+                      background: TORRENS_ACCENT,
+                      color: "white",
+                      border: "none",
+                      borderRadius: "0.75rem",
+                      padding: "1rem",
+                      fontSize: "1rem",
+                      fontFamily: "'Trebuchet MS', sans-serif",
+                      fontWeight: "600",
+                      cursor: "pointer",
+                      letterSpacing: "0.03em",
+                    }}
+                  >
+                    See my reflection →
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div style={{
+                background: "white",
+                borderRadius: "1.5rem",
+                padding: "2.5rem",
+                boxShadow: "0 24px 60px rgba(0,0,0,0.3)",
+              }}>
+                <div style={{
+                  borderLeft: `4px solid ${TORRENS_TEAL}`,
+                  paddingLeft: "1.2rem",
+                  marginBottom: "1.8rem",
+                }}>
+                  <p style={{
+                    fontSize: "0.7rem",
+                    fontFamily: "'Trebuchet MS', sans-serif",
+                    letterSpacing: "0.12em",
+                    textTransform: "uppercase",
+                    color: TORRENS_TEAL,
+                    margin: "0 0 0.5rem",
+                  }}>
+                    Your reflection
+                  </p>
+                  <p style={{
+                    fontSize: "1.05rem",
+                    color: TORRENS_NAVY,
+                    lineHeight: 1.7,
+                    margin: 0,
+                  }}>
+                    {getReflection()}
+                  </p>
+                </div>
+
+                <div style={{
+                  background: TORRENS_LIGHT,
+                  borderRadius: "1rem",
+                  padding: "1.2rem 1.4rem",
+                  marginBottom: "1.8rem",
+                }}>
+                  <p style={{
+                    fontSize: "0.92rem",
+                    color: TORRENS_NAVY,
+                    fontFamily: "'Trebuchet MS', sans-serif",
+                    lineHeight: 1.6,
+                    margin: 0,
+                  }}>
+                    {activitySuggestions[answers.style]}
+                  </p>
+                </div>
+
+                <p style={{
+                  fontSize: "0.85rem",
+                  color: "#888",
+                  fontFamily: "'Trebuchet MS', sans-serif",
+                  lineHeight: 1.6,
+                  marginBottom: "1.5rem",
+                }}>
+                  There's no single right way to contribute to virtual team culture. The most effective teammates are simply consistent, genuine, and curious about the people they work with.
+                </p>
+
+                <div style={{
+                  borderTop: "1px solid #e8f0f0",
+                  paddingTop: "1.5rem",
+                  marginBottom: "1.5rem",
+                }}>
+                  <p style={{
+                    fontSize: "0.88rem",
+                    color: "#666",
+                    fontFamily: "'Trebuchet MS', sans-serif",
+                    marginBottom: "0.6rem",
+                  }}>
+                    Want to explore more ideas for virtual team culture?
+                  </p>
+                  <a
+                    href="https://www.culturemonkey.io/employee-engagement/virtual-water-cooler/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: "0.4rem",
+                      color: TORRENS_TEAL,
+                      fontFamily: "'Trebuchet MS', sans-serif",
+                      fontSize: "0.9rem",
+                      fontWeight: "600",
+                      textDecoration: "none",
+                      borderBottom: `2px solid ${TORRENS_TEAL}`,
+                      paddingBottom: "1px",
+                    }}
+                  >
+                    Read: How to set up a virtual water cooler →
+                  </a>
+                </div>
+
+                <button
+                  onClick={reset}
+                  style={{
+                    background: "transparent",
+                    color: TORRENS_TEAL,
+                    border: `2px solid ${TORRENS_TEAL}`,
+                    borderRadius: "0.75rem",
+                    padding: "0.7rem 1.4rem",
+                    fontSize: "0.9rem",
+                    fontFamily: "'Trebuchet MS', sans-serif",
+                    cursor: "pointer",
+                  }}
+                >
+                  ↩ Try again
+                </button>
+              </div>
+            )}
+
+            <p style={{
+              textAlign: "center",
+              color: "rgba(255,255,255,0.35)",
+              fontSize: "0.75rem",
+              fontFamily: "'Trebuchet MS', sans-serif",
+              marginTop: "1.5rem",
+            }}>
+              Your responses are not saved or assessed.
+            </p>
+          </div>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
